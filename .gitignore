@@ -1,0 +1,54 @@
+# build output
+dist/
+.output/
+
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# environment variables
+.env
+.env.*
+!.env.example
+
+# deployment platform folders
+.vercel/
+.netlify/
+.wrangler/
+.cloudflare/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# editor / IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+*.swp
+*.swo
+
+# test and coverage output
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# caches
+.cache/
+.eslintcache
+.parcel-cache/
+*.tsbuildinfo

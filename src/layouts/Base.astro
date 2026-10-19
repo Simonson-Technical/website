@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+import '../styles/cards.css';
+
+interface Props {
+    title: string;
+    description: string;
+}
+
+const { title, description } = Astro.props;
+const site = Astro.site;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>{title}</title>
+        <meta name="description" content={description}>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {site && <link rel="canonical" href={new URL(Astro.url.pathname, site).href} />}
+        <script>
+            import '../scripts/main.js';
+        </script>
+    </head>
+    <body>
+        <nav>
+            <a id="home-link" href="/" aria-label="Simonson Technical home">
+                <picture>
+                    <source media="(max-width: 520px)" srcset="/images/logo-icon.svg">
+                    <img src="/images/logo.svg" alt="Simonson Technical" height="22">
+                </picture>
+            </a>
+            <div id="nav-links">
+                <a id="nav-services" class="nav-link" href="/#services">Services</a>
+                <a id="nav-about" class="nav-link" href="/#about">About</a>
+                <a id="nav-contact" class="nav-link" href="/#contact">Contact</a>
+            </div>
+        </nav>
+        <main>
+            <slot />
+        </main>
+        <footer>
+            <p>&copy; {new Date().getFullYear()} Simonson Technical LLC. All rights reserved.</p>
+            <a id="linkedin-link" href="https://www.linkedin.com/in/morgan-simonson-993052276" target="_blank"><img src="/images/linkedin_icon.png" alt="LinkedIn"></a>
+        </footer>
+    </body>
+</html>

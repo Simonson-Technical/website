@@ -1,0 +1,33 @@
+.service-card .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+    margin-top: auto; /* pins the button to the bottom of the card */
+    padding: 0 20px;
+    border-radius: 6px;
+    background-color: var(--secondary-color);
+    color: var(--primary-bg-color);
+    font-weight: 500;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.service-card .cta::after {
+    content: "\2192"; /* right arrow */
+    transition: transform 0.15s;
+}
+
+.service-card .cta:hover {
+    background-color: var(--accent-color);
+    color: var(--dark-accent-color);
+}
+
+.service-card .cta:hover::after {
+    transform: translateX(3px);
+}
+
+.service-card .cta:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 2px;
+}

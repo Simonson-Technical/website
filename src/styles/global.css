@@ -1,0 +1,696 @@
+:root {
+    --primary-color: #1c1f24;
+    --secondary-color: #3e5c76;
+    --tertiary-color: #8a9199;
+    --primary-bg-color: #f4f3f0;
+    --accent-color: #d97b29;
+    --dark-accent-color: #14161a;
+    --nav-height: 56px;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-height); /* anchor targets don't hide under the sticky nav */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
+@font-face {
+    font-family: "IBM Plex Sans";
+    src: url("/fonts/IBMPlexSans-Text.woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IBM Plex Sans";
+    src: url("/fonts/IBMPlexSans-Medium.woff2");
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IBM Plex Sans";
+    src: url("/fonts/IBMPlexSans-SemiBold.woff2");
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    src: url("/fonts/IBMPlexMono-Regular.woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    src: url("/fonts/IBMPlexMono-Medium.woff2");
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+::selection {
+    background-color: var(--secondary-color);
+    color: var(--primary-bg-color);
+}
+
+a, a:link, a:visited, a:active {
+    text-decoration: none;
+    color: var(--tertiary-color);
+}
+
+button {
+    appearance: none;
+    border: none;
+    outline: none;
+    background: none;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "IBM Plex Sans", Arial, sans-serif;
+    font-weight: 400;
+    color: var(--primary-color);
+}
+
+h1, h2, h3 {
+    font-family: "IBM Plex Sans", Arial, sans-serif;
+    font-weight: 600;
+}
+
+ul {
+    list-style-type: none;
+}
+
+nav {
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--nav-height);
+    padding: 0 max(16px, calc((100% - 1000px) / 2));
+    background-color: rgba(20, 22, 26, 0.88);
+    border-bottom: 1px solid rgba(244, 243, 240, 0.08);
+}
+
+#home-link {
+    display: flex;
+    align-items: center;
+    flex: none;
+}
+
+#home-link img {
+    display: block;
+    height: 22px;
+    width: auto;
+}
+
+#nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* "#nav-links a" is needed to beat your global a:link color rule */
+#nav-links a {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: rgba(244, 243, 240, 0.75);
+    transition: color 0.15s, border-color 0.15s;
+}
+
+#nav-links a:hover {
+    color: var(--accent-color);
+}
+
+#nav-links a:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* Contact as an outlined button */
+#nav-links #nav-contact {
+    margin-left: 8px;
+    border: 1px solid rgba(244, 243, 240, 0.3);
+    color: var(--primary-bg-color);
+}
+
+#nav-links #nav-contact:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+@media (max-width: 480px) {
+    #nav-links a { padding: 6px 8px; font-size: 0.875rem; }
+    #nav-links #nav-contact { margin-left: 4px; }
+}
+
+@media (max-width: 520px) {
+    #home-link img {
+        height: 28px;
+    }
+}
+
+.nav-link:hover, .button:hover, .submit:hover, select, #consent {
+    cursor: pointer;
+}
+
+#nav-links *, button {
+    font-weight: 500;
+}
+
+#hero {
+    display: flex;
+    align-items: center;
+    min-height: calc(100dvh - var(--nav-height));
+    padding: 80px max(24px, calc((100% - 1000px) / 2));
+    color: var(--primary-bg-color);
+    /* faint blueprint grid with a soft blue glow, over the dark base */
+    background:
+        radial-gradient(ellipse 70% 60% at 15% 0%, rgba(62, 92, 118, 0.4), transparent 70%),
+        linear-gradient(rgba(244, 243, 240, 0.04) 1px, transparent 1px) 0 0 / 48px 48px,
+        linear-gradient(90deg, rgba(244, 243, 240, 0.04) 1px, transparent 1px) 0 0 / 48px 48px,
+        var(--primary-color);
+}
+
+#hero > div {
+    max-width: 800px;
+}
+
+#hero .eyebrow {
+    margin-bottom: 16px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+}
+
+#hero h1 {
+    margin-bottom: 20px;
+    font-size: clamp(2.25rem, 1.2rem + 4.5vw, 3.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+}
+
+#hero > div > p:not(.eyebrow) {
+    max-width: 62ch;
+    font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.25rem);
+    line-height: 1.5;
+    color: rgba(244, 243, 240, 0.82);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+#hero .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 6px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+#hero .btn:focus-visible {
+    outline: 3px solid var(--primary-bg-color);
+    outline-offset: 3px;
+}
+
+#hero .btn-primary {
+    background-color: var(--accent-color);
+    color: var(--dark-accent-color); /* dark text: 5.9:1 contrast on the orange */
+}
+
+#hero .btn-primary:hover {
+    background-color: #e8903f;
+}
+
+#hero .btn-secondary {
+    border: 1px solid rgba(244, 243, 240, 0.35);
+    color: var(--primary-bg-color);
+}
+
+#hero .btn-secondary:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+/* ---------- Services section ---------- */
+
+#services {
+    padding: 64px 24px;
+    background-color: #ebe9e4;
+}
+
+.section-head {
+    max-width: 640px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.section-eyebrow {
+    margin-bottom: 12px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--secondary-color);
+}
+
+.section-head h2 {
+    margin-bottom: 12px;
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.25rem);
+    line-height: 1.15;
+}
+
+.section-intro {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: rgba(28, 31, 36, 0.75);
+}
+
+/* Card grid: 1 column on phones, 2 on tablets (odd last card centered), 3 on desktop */
+.services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+@media (min-width: 640px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .service-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 12px);
+    }
+}
+
+@media (min-width: 940px) {
+    .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .service-card:last-child:nth-child(odd) {
+        grid-column: auto;
+        justify-self: stretch;
+        width: auto;
+    }
+}
+
+/* Card */
+.service-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 28px 24px;
+    background-color: #fff;
+    border: 1px solid rgba(28, 31, 36, 0.08);
+    border-top: 3px solid var(--secondary-color);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(28, 31, 36, 0.04), 0 6px 16px rgba(28, 31, 36, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s, border-top-color 0.2s;
+}
+
+.service-card:hover {
+    transform: translateY(-3px);
+    border-top-color: var(--accent-color);
+    box-shadow: 0 2px 4px rgba(28, 31, 36, 0.05), 0 12px 28px rgba(28, 31, 36, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .service-card { transition: none; }
+    .service-card:hover { transform: none; }
+}
+
+.service-card h2 {
+    margin-bottom: 8px;
+    font-size: 1.35rem;
+    line-height: 1.2;
+}
+
+.service-card p {
+    margin-bottom: 12px;
+    line-height: 1.55;
+    color: rgba(28, 31, 36, 0.82);
+}
+
+/* the one-line tagline under the title */
+.service-card h2 + p {
+    margin-bottom: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--secondary-color);
+}
+
+.service-card ul {
+    margin: 8px 0 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(28, 31, 36, 0.1);
+    list-style: none;
+}
+
+.service-card li {
+    position: relative;
+    margin-bottom: 10px;
+    padding-left: 20px;
+    font-size: 0.975rem;
+    line-height: 1.45;
+}
+
+.service-card li:last-child {
+    margin-bottom: 0;
+}
+
+/* small orange diamond bullets */
+.service-card li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.55em;
+    width: 7px;
+    height: 7px;
+    background-color: var(--accent-color);
+    transform: rotate(45deg);
+}
+
+#about {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: center;
+    /* centers the content in a ~1000px column on wide screens, 24px gutters on phones */
+    padding: 64px max(24px, calc((100% - 1000px) / 2));
+    background-color: var(--primary-color);
+    color: var(--primary-bg-color);
+}
+
+#headshot {
+    text-align: center;
+}
+
+#headshot figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 16px;
+}
+
+.about-name {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.about-title {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+}
+
+#headshot img {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center top;
+    margin: 0 auto;
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px rgba(244, 243, 240, 0.15);
+}
+
+#about h2 {
+    font-size: 2rem;
+    line-height: 1.15;
+    margin-bottom: 16px;
+}
+
+/* short accent bar above the heading, echoing the card top borders */
+#about h2::before {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-bottom: 16px;
+    background-color: var(--accent-color);
+}
+
+#about p {
+    max-width: 60ch;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+#about p:last-child {
+    margin-bottom: 0;
+}
+
+/* side by side on tablets and up */
+@media (min-width: 760px) {
+    #about {
+        grid-template-columns: 1fr 2fr;
+        gap: 56px;
+    }
+
+    #headshot img {
+        max-width: 320px;
+    }
+}
+
+#contact {
+    background-color: var(--primary-bg-color);
+}
+
+/* Claude generated contact form styling */
+
+#contact {
+    padding: 64px 24px;
+}
+
+#contact > h2,
+#contact > p,
+#contact > form {
+    max-width: 640px;
+    margin-inline: auto;
+}
+
+#contact > h2 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+#contact > p {
+    margin-bottom: 24px;
+    line-height: 1.4;
+}
+
+/* Form layout: one column, no <br> spacing */
+#contact form {
+    display: grid;
+    gap: 6px;
+}
+
+#contact form br {
+    display: none;
+}
+
+#contact label {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+#contact label:first-child {
+    margin-top: 0;
+}
+
+/* Red-free required marker */
+#contact label:has(+ :required)::after {
+    content: " *";
+    color: var(--accent-color);
+}
+
+/* Inputs */
+#contact input[type="text"],
+#contact input[type="email"],
+#contact input[type="tel"],
+#contact select,
+#contact textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 1rem; /* 16px keeps iOS from zooming on focus */
+    color: var(--primary-color);
+    background-color: #fff;
+    border: 1px solid var(--tertiary-color);
+    border-radius: 6px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+#contact textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+#contact ::placeholder {
+    color: var(--tertiary-color);
+}
+
+#contact input:focus,
+#contact select:focus,
+#contact textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(62, 92, 118, 0.25);
+}
+
+/* Only flag a field as invalid after the visitor has interacted with it */
+#contact input:user-invalid,
+#contact select:user-invalid,
+#contact textarea:user-invalid {
+    border-color: #b3261e;
+}
+
+/* Custom dropdown arrow */
+#contact select {
+    appearance: none;
+    padding-right: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%233e5c76' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+}
+
+/* Consent checkbox row */
+#contact .consent-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+#contact .consent-row label {
+    margin-top: 0;
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+#contact #consent {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--secondary-color);
+}
+
+/* Submit button, styled like the hero CTA */
+#contact .submit {
+    justify-self: start;
+    height: 48px;
+    margin-top: 20px;
+    padding: 0 24px;
+    font: inherit;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--primary-bg-color);
+    background-color: var(--secondary-color);
+    border: none;
+    border-radius: 6px;
+    transition: background-color 0.15s;
+}
+
+#contact .submit:hover {
+    background-color: var(--accent-color);
+}
+
+#contact .submit:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 24px max(24px, calc((100% - 1000px) / 2));
+    background-color: #ebe9e4;
+    border-top: 1px solid rgba(28, 31, 36, 0.1);
+    font-size: 0.875rem;
+    color: rgba(28, 31, 36, 0.7);
+}
+
+footer p {
+    flex: 1 1 auto;
+    text-align: left;
+}
+
+#linkedin-link {
+    display: inline-flex;
+    padding: 8px; /* bigger tap target on phones */
+    border-radius: 6px;
+    transition: opacity 0.15s;
+}
+
+#linkedin-link img {
+    display: block;
+    height: 24px;
+    width: auto;
+}
+
+#linkedin-link:hover {
+    opacity: 0.7;
+}
+
+#linkedin-link:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* stack and center on small phones */
+@media (max-width: 480px) {
+    footer {
+        justify-content: center;
+        text-align: center;
+    }
+
+    footer p {
+        flex-basis: 100%;
+        text-align: center;
+    }
+}
