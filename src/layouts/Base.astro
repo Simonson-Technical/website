@@ -20,16 +20,22 @@ const site = Astro.site;
         <meta name="description" content={description}>
         <meta name="viewport" content="width=device-width, initial-scale=1">
         {site && <link rel="canonical" href={new URL(Astro.url.pathname, site).href} />}
+        <link id="favicon" rel="icon" type="image/svg+xml" href="/images/Iconic-Mark-Monotone-White.svg">
         <script>
             import '../scripts/main.js';
+            const favicon = document.getElementById('favicon');
+            const mq = window.matchMedia('(prefers-color-scheme: dark)');
+            const set = () => favicon.href = mq.matches ? '/images/Iconic-Mark-Monotone-White.svg' : '/images/Iconic-Mark-Monotone-Black.svg';
+            mq.addEventListener('change', set);
+            set();
         </script>
     </head>
     <body>
         <nav>
             <a id="home-link" href="/" aria-label="Simonson Technical home">
                 <picture>
-                    <source media="(max-width: 520px)" srcset="/images/logo-icon.svg">
-                    <img src="/images/logo.svg" alt="Simonson Technical" height="22">
+                    <source media="(max-width: 520px)" srcset="/images/Iconic-Mark-Color-On-Dark.svg">
+                    <img src="/images/Lockup-Color-On-Dark.svg" alt="Simonson Technical" >
                 </picture>
             </a>
             <div id="nav-links">
