@@ -21,6 +21,7 @@ const site = Astro.site;
         <meta name="viewport" content="width=device-width, initial-scale=1">
         {site && <link rel="canonical" href={new URL(Astro.url.pathname, site).href} />}
         <link id="favicon" rel="icon" type="image/svg+xml" href="/images/Iconic-Mark-Monotone-White.svg">
+        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
         <script>
             import '../scripts/main.js';
             const favicon = document.getElementById('favicon');

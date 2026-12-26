@@ -1,10 +1,10 @@
 :root {
-    --primary-color: #1c1f24;
-    --secondary-color: #3e5c76;
-    --tertiary-color: #8a9199;
-    --primary-bg-color: #f4f3f0;
-    --accent-color: #d97b29;
-    --dark-accent-color: #14161a;
+    --primary-color: #000000;
+    --secondary-color: #182d60;
+    --tertiary-color: #000000;
+    --primary-bg-color: #fafafa;
+    --accent-color: #ffbc04;
+    --dark-accent-color: #182d60;
     --nav-height: 56px;
 }
 
@@ -106,7 +106,7 @@ nav {
     justify-content: space-between;
     height: var(--nav-height);
     padding: 0 max(16px, calc((100% - 1000px) / 2));
-    background-color: rgba(20, 22, 26, 0.88);
+    background-color: #333333ec;
     border-bottom: 1px solid rgba(244, 243, 240, 0.08);
 }
 
@@ -246,11 +246,11 @@ nav {
 
 #hero .btn-primary {
     background-color: var(--accent-color);
-    color: var(--dark-accent-color); /* dark text: 5.9:1 contrast on the orange */
+    color: #000000; /* dark text: 5.9:1 contrast on the orange */
 }
 
 #hero .btn-primary:hover {
-    background-color: #e8903f;
+    color: #e7f7ff;
 }
 
 #hero .btn-secondary {
@@ -303,6 +303,8 @@ nav {
     display: grid;
     grid-template-columns: 1fr;
     gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 @media (min-width: 640px) {
@@ -317,9 +319,9 @@ nav {
     }
 }
 
-@media (min-width: 940px) {
+/* @media (min-width: 940px) {
     .services-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .service-card:last-child:nth-child(odd) {
@@ -327,7 +329,7 @@ nav {
         justify-self: stretch;
         width: auto;
     }
-}
+} */
 
 /* Card */
 .service-card {
@@ -345,7 +347,7 @@ nav {
 
 .service-card:hover {
     transform: translateY(-3px);
-    border-top-color: var(--accent-color);
+    /* border-top-color: var(--accent-color); */
     box-shadow: 0 2px 4px rgba(28, 31, 36, 0.05), 0 12px 28px rgba(28, 31, 36, 0.1);
 }
 
@@ -635,6 +637,7 @@ nav {
 
 #contact .submit:hover {
     background-color: var(--accent-color);
+    color: var(--dark-accent-color);
 }
 
 #contact .submit:focus-visible {
@@ -649,7 +652,7 @@ footer {
     justify-content: space-between;
     gap: 12px 24px;
     padding: 24px max(24px, calc((100% - 1000px) / 2));
-    background-color: #ebe9e4;
+    background-color: #cccccc;
     border-top: 1px solid rgba(28, 31, 36, 0.1);
     font-size: 0.875rem;
     color: rgba(28, 31, 36, 0.7);

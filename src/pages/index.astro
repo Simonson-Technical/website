@@ -63,7 +63,7 @@ const cards = await Promise.all(
         <h2>Discuss a project.</h2>
         <p>Tell me about your project. I'll review the details and respond within 1-2 business days.</p>
         {/* TODO: this form has no backend yet. Point action at a form service endpoint (Formspree, Web3Forms, etc.) and set method="post". */}
-        <form action="">
+        <form id="contact-form">
             <label for="name">Name:</label>
             <input type="text" id="name" name="name" required autocomplete="name"><br>
             <label for="email">Email:</label>
