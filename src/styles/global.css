@@ -697,3 +697,22 @@ footer p {
         text-align: center;
     }
 }
+
+#form-status {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  min-height: 1.25rem; /* reserves space so layout doesn't shift */
+  transition: opacity 0.2s;
+}
+
+#form-status:empty {
+  opacity: 0;
+}
+
+#form-status[data-ok] {
+  color: #16a34a;
+}
+
+#form-status[data-err] {
+  color: #dc2626;
+}   

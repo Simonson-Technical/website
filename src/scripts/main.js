@@ -1,20 +1,54 @@
+const MIN_SECONDS = 5;
+const MAX_SECONDS = 300;
+
+const form = document.getElementById('contact-form');
+const tsField = document.getElementById("_ts");
+
+tsField.value = Date.now();
 
 emailjs.init({
     publicKey: 'J-6uvg4iNMLgQSjxG',
+    limitRate: {
+        id: 'contact-form',
+        throttle: 120000,
+    },
 });
 
 window.onload = function () {
-    document.getElementById('contact-form').addEventListener('submit', function (event) {
+    form.addEventListener('submit', async function (event) {
         event.preventDefault();
-        // these IDs from the previous steps
-        emailjs.sendForm('service_77g2zaq', 'template_w1h2fbm', this)
-            .then(() => {
-                console.log('SUCCESS!');
-            }, (error) => {
-                console.log('FAILED...', error);
-            });
-        this.reset();
+
+        if (form.website.value.trim() !== '') {
+            showStatus('Message sent!');
+            form.reset();
+            tsField.value = Date.now();
+            return;
+        }
+
+        const elapsed = (Date.now() - parseInt(tsField.value)) / 1000;
+        if (elapsed < MIN_SECONDS) {
+            showStatus('Message sent!');
+            form.reset();
+            tsField.value = Date.now();
+            return;
+        }
+
+        try {
+            await emailjs.sendForm('service_77g2zaq', 'template_w1h2fbm', form);
+            showStatus('Message sent!');
+            form.reset();
+            tsField.value = Date.now();
+        } catch (err) {
+            console.error('EmailJS error:', err);
+            showStatus('Something went wrong. Please try again.', false);
+        }
     });
+}
+
+function showStatus(msg, ok = true) {
+    const el = document.getElementById("form-status");
+    el.textContent = msg;
+    el.setAttribute(ok ? 'data-ok' : 'data-error', '');
 }
 
 document.addEventListener("DOMContentLoaded", function () {
